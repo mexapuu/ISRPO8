@@ -3,19 +3,36 @@
 // PrintHeader("Итоги года");
 
 
-Console.WriteLine(Max(10, 25));
-Console.WriteLine(Max(-5, -12));
-Console.WriteLine(Max(7, 7));
+// Console.WriteLine(Max(10, 25));
+// Console.WriteLine(Max(-5, -12));
+// Console.WriteLine(Max(7, 7));
 
 
-Console.WriteLine(IsEven(4));
-Console.WriteLine(IsEven(7));
-Console.WriteLine(IsEven(0));
+// Console.WriteLine(IsEven(4));
+// Console.WriteLine(IsEven(7));
+// Console.WriteLine(IsEven(0));
 
 
-int[] numbers = { 120, 45, 300, 80, 15, 210 };
-Console.WriteLine(Average(numbers));
-Console.WriteLine(CountGreater(numbers, 100));
+// int[] numbers = { 120, 45, 300, 80, 15, 210 };
+// Console.WriteLine(Average(numbers));
+// Console.WriteLine(CountGreater(numbers, 100));
+
+
+
+
+double c1 = 0;
+Console.WriteLine($"{c1} °C = {ToFahrenheit(c1)} °F");
+double c2 = 100;
+Console.WriteLine($"{c2} °C = {ToFahrenheit(c2)} °F");
+double c3 = 37;
+Console.WriteLine($"{c3} °C = {ToFahrenheit(c3)} °F");
+
+
+
+static double ToFahrenheit(double celsius)
+{
+    return celsius * 9 / 5 + 32;
+}
 
 
 
