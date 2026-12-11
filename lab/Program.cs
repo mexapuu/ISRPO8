@@ -1,7 +1,21 @@
 ﻿
-PrintHeader("Отчёт за месяц");
-PrintHeader("Итоги года");
+// PrintHeader("Отчёт за месяц");
+// PrintHeader("Итоги года");
 
+
+Console.WriteLine(Max(10, 25));
+Console.WriteLine(Max(-5, -12));
+Console.WriteLine(Max(7, 7));
+
+
+Console.WriteLine(IsEven(4));
+Console.WriteLine(IsEven(7));
+Console.WriteLine(IsEven(0));
+
+
+int[] numbers = { 120, 45, 300, 80, 15, 210 };
+Console.WriteLine(Average(numbers));
+Console.WriteLine(CountGreater(numbers, 100));
 
 
 
@@ -15,4 +29,54 @@ static void PrintHeader(string title)
     PrintLine();
     Console.WriteLine(title);
     PrintLine();
+}
+
+
+
+static int Sum(int a, int b)
+{
+    return a + b;
+}
+
+static int Max(int a, int b)
+{
+    if (a > b)
+    {
+        return a;
+    }
+    return b;
+}
+
+static bool IsEven(int n)
+{
+    return n % 2 == 0;
+}
+
+
+static int SumArray(int[] arr)
+{
+    int sum = 0;
+    foreach (int x in arr)
+    {
+        sum += x;
+    }
+    return sum;
+}
+
+static double Average(int[] arr)
+{
+    return (double)SumArray(arr) / arr.Length;
+}
+
+static int CountGreater(int[] arr, int limit)
+{
+    int count = 0;
+    foreach (int x in arr)
+    {
+        if (x > limit)
+        {
+            count++;
+        }
+    }
+    return count;
 }
