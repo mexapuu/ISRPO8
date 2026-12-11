@@ -20,13 +20,74 @@
 
 
 
-double c1 = 0;
-Console.WriteLine($"{c1} °C = {ToFahrenheit(c1)} °F");
-double c2 = 100;
-Console.WriteLine($"{c2} °C = {ToFahrenheit(c2)} °F");
-double c3 = 37;
-Console.WriteLine($"{c3} °C = {ToFahrenheit(c3)} °F");
+// double c1 = 0;
+// Console.WriteLine($"{c1} °C = {ToFahrenheit(c1)} °F");
+// double c2 = 100;
+// Console.WriteLine($"{c2} °C = {ToFahrenheit(c2)} °F");
+// double c3 = 37;
+// Console.WriteLine($"{c3} °C = {ToFahrenheit(c3)} °F");
 
+
+
+Console.WriteLine(Factorial(5));
+for (int i = 2; i <= 50; i++)
+{
+    if (IsPrime(i))
+    {
+        Console.Write(i + " ");
+    }
+}
+Console.WriteLine();
+
+
+int first = ReadPositive("Введите первое положительное число: ");
+int second = ReadPositive("Введите второе положительное число: ");
+Console.WriteLine($"Сумма: {Sum(first, second)}");
+
+
+
+
+static long Factorial(int n)
+{
+    long result = 1;
+    for (int i = 2; i <= n; i++)
+    {
+        result *= i;
+    }
+    return result;
+}
+
+
+static int ReadPositive(string message)
+{
+    int number;
+    do
+    {
+        Console.Write(message);
+        number = int.Parse(Console.ReadLine()!);
+    }
+    while (number <= 0);
+
+    return number;
+}
+
+
+
+static bool IsPrime(int n)
+{
+    if (n < 2)
+    {
+        return false;
+    }
+    for (int i = 2; i * i <= n; i++)
+    {
+        if (n % i == 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
 
 
 static double ToFahrenheit(double celsius)
