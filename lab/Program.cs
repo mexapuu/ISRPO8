@@ -29,21 +29,89 @@
 
 
 
-Console.WriteLine(Factorial(5));
-for (int i = 2; i <= 50; i++)
+// Console.WriteLine(Factorial(5));
+// for (int i = 2; i <= 50; i++)
+// {
+//     if (IsPrime(i))
+//     {
+//         Console.Write(i + " ");
+//     }
+// }
+// Console.WriteLine();
+
+
+// int first = ReadPositive("Введите первое положительное число: ");
+// int second = ReadPositive("Введите второе положительное число: ");
+// Console.WriteLine($"Сумма: {Sum(first, second)}");
+
+
+
+
+
+RunCalculatorMenu();
+
+
+Console.WriteLine(Gcd(48, 18));
+Console.WriteLine(Lcm(4, 6));
+
+
+
+
+static void RunCalculatorMenu()
 {
-    if (IsPrime(i))
+    int choice;
+    do
     {
-        Console.Write(i + " ");
+        Console.WriteLine("\n1 — сумма двух чисел");
+        Console.WriteLine("2 — большее из двух чисел");
+        Console.WriteLine("3 — факториал");
+        Console.WriteLine("0 — выход");
+        Console.Write("Выберите пункт: ");
+        choice = int.Parse(Console.ReadLine()!);
+
+        switch (choice)
+        {
+            case 1:
+                int a1 = ReadPositive("Введите первое число: ");
+                int b1 = ReadPositive("Введите второе число: ");
+                Console.WriteLine($"Сумма: {Sum(a1, b1)}");
+                break;
+            case 2:
+                int a2 = ReadPositive("Введите первое число: ");
+                int b2 = ReadPositive("Введите второе число: ");
+                Console.WriteLine($"Большее: {Max(a2, b2)}");
+                break;
+            case 3:
+                int n = ReadPositive("Введите число: ");
+                Console.WriteLine($"Факториал: {Factorial(n)}");
+                break;
+            case 0:
+                Console.WriteLine("Выход из программы.");
+                break;
+            default:
+                Console.WriteLine("Нет такого пункта");
+                break;
+        }
     }
+    while (choice != 0);
 }
-Console.WriteLine();
 
 
-int first = ReadPositive("Введите первое положительное число: ");
-int second = ReadPositive("Введите второе положительное число: ");
-Console.WriteLine($"Сумма: {Sum(first, second)}");
+static int Gcd(int a, int b)
+{
+    while (b != 0)
+    {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
 
+static int Lcm(int a, int b)
+{
+    return a / Gcd(a, b) * b;
+}
 
 
 
